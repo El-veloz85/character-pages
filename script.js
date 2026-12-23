@@ -1,7 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 let page = parseInt(params.get("page"), 10);
 if (!page || page < 1) {
-  //   page = 1;
+  page = 1;
 }
 
 const statusText = document.getElementById("status");
