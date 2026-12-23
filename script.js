@@ -16,18 +16,23 @@ async function loadPage() {
     const response = await fetch(url);
 
     if (!response.ok) {
-      statusText.textContent = `Something went wrong (error ${response.status}).`;
+      statusText.textContent = `Something went wrong (status ${response.status}). Try again.`;
       return;
     }
 
     const data = await response.json();
     console.log(data);
+    const totalPages = Math.ceil(data.info.count / 20);
+    pageLabel.textContent = `Page ${page} of ${totalPages}`;
+    prevButton.disabled = page === 1;
+    nextButton.disabled = page === totalPages;
+
     statusText.textContent = "";
     showCards(data.results);
   } catch (error) {
     console.log(error);
     statusText.textContent =
-      "Could not load characters. Check your connection and try again.";
+      "Can't reach the Rick and Morty server. Check your internet and try again.";
   }
 }
 
@@ -63,5 +68,18 @@ function showCards(characters) {
     results.appendChild(column);
   });
 }
+
+function nextPage() {
+  page = page + 1;
+  loadPage();
+}
+nextButton.addEventListener("click", nextPage);
+
+function prevPage() {
+  page = page - 1;
+  loadPage();
+}
+
+prevButton.addEventListener("click", prevPage);
 
 loadPage();
